@@ -119,21 +119,25 @@ I graduate in December 2026.</p>
 </table>
 
 <h2>My thesis</h2>
-<p><i>Accelerating a Media-over-QUIC Relay with AF_XDP Kernel-Bypass Networking</i></p>
+<p><i>Kernel Bypass for Media over QUIC Relays</i></p>
 
 <p>Media over QUIC (MoQ) is a new IETF protocol for live media, and relays sit at its core.
 Every packet a relay forwards goes through the kernel’s network stack. I measured what that costs
-in Meta’s moxygen relay: on a 100&nbsp;Gbit/s NIC it is CPU-bound on a single core at about 1% of
-line rate, and kernel packet I/O takes 16–29% of that core’s busy time.</p>
+in Meta’s moxygen relay on a 100&nbsp;Gbit/s testbed. One core tops out at 89 stream pairs, about
+1.4&nbsp;Gbit/s, so the relay runs out of CPU long before the link fills. QUIC and cryptography take
+59–79% of that core’s busy time, and kernel packet I/O takes 16–27%.</p>
 
-<p>So I built an AF_XDP fast path and plugged it into the QUIC stack at the point where the server
-picks its UDP sockets. The relay’s whole UDP receive and send path now runs over AF_XDP. Its
-forwarding logic is unchanged, and the server change is a few lines behind a flag.</p>
+<p>Before building anything, I measured the ceiling. On one core, with no application work, AF_XDP
+zero-copy receives every packet up to 6 million packets per second, the highest rate I tested,
+while the kernel path collapses after 1.2 million. That is at least 5× for receiving packets alone,
+and since only packet I/O gets cheaper, it also bounds what the relay can gain.</p>
 
-<p>Before building it, I measured the headroom. On one core, with no per-packet application work,
-AF_XDP zero-copy receives about 1.55 million packets per second, against about 0.65 million for a
-tuned kernel path: roughly 2.4×. That number is for receiving packets alone, not for the relay end
-to end.</p>
+<p>Then I built an AF_XDP data path for receiving and sending: about 700 lines of C++ underneath the
+QUIC library, which stays unchanged, plugged in with a 16-line change to proxygen. In every
+workload I measured, it cuts the CPU time spent on packet I/O roughly in half. That is only about
+2× inside the relay, against 5× for the bare mechanism. One core now handles 105 stream pairs
+instead of 89 (+18%), and near saturation the median latency drops by 22% and the 99th percentile
+by 34%.</p>
 
 <p>The testbed is reproducible on CloudLab:
 <a href="https://github.com/osmandagli/cloudlab-profile">testbed and patches</a> ·

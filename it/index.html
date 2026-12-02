@@ -119,22 +119,27 @@ sul networking kernel-bypass. Mi laureo a dicembre 2026.</p>
 </table>
 
 <h2>La mia tesi</h2>
-<p><i lang="en">Accelerating a Media-over-QUIC Relay with AF_XDP Kernel-Bypass Networking</i></p>
+<p><i lang="en">Kernel Bypass for Media over QUIC Relays</i></p>
 
 <p>Media over QUIC (MoQ) è un nuovo protocollo IETF per i media in diretta, e i relay ne sono il
 cuore. Ogni pacchetto che un relay inoltra passa per lo stack di rete del kernel. Ho misurato quanto
-costa nel relay moxygen di Meta: su una NIC da 100&nbsp;Gbit/s è limitato dalla CPU di un singolo
-core, a circa l’1% della velocità di linea, e l’I/O dei pacchetti nel kernel occupa il 16–29% del
-tempo attivo di quel core.</p>
+costa nel relay moxygen di Meta, su un testbed a 100&nbsp;Gbit/s. Un core arriva al massimo a 89
+coppie di stream, circa 1,4&nbsp;Gbit/s, quindi il relay esaurisce la CPU molto prima di riempire il
+link. QUIC e crittografia occupano il 59–79% del tempo attivo di quel core, l’I/O dei pacchetti nel
+kernel il 16–27%.</p>
 
-<p>Così ho costruito un fast path AF_XDP e l’ho collegato allo stack QUIC nel punto in cui il server
-sceglie i suoi socket UDP. Tutto il percorso UDP di ricezione e invio del relay ora passa per AF_XDP.
-La logica di inoltro non è cambiata, e la modifica al server è di poche righe dietro un flag.</p>
+<p>Prima di costruire qualcosa ho misurato il tetto. Su un core, senza lavoro applicativo, AF_XDP
+zero-copy riceve tutti i pacchetti fino a 6 milioni al secondo, il valore più alto che ho provato,
+mentre il percorso del kernel crolla oltre 1,2 milioni. Per la sola ricezione dei pacchetti sono
+almeno 5×, e dato che diventa più economico solo l’I/O dei pacchetti, questo limita anche quanto
+può guadagnare il relay.</p>
 
-<p>Prima di costruirlo ho misurato il margine. Su un core, senza lavoro applicativo per pacchetto,
-AF_XDP zero-copy riceve circa 1,55 milioni di pacchetti al secondo, contro circa 0,65 milioni di un
-percorso kernel ottimizzato: circa 2,4×. Il numero riguarda solo la ricezione dei pacchetti, non il
-relay nel suo insieme.</p>
+<p>Poi ho costruito un data path AF_XDP per la ricezione e l’invio: circa 700 righe di C++ sotto la
+libreria QUIC, che resta invariata, collegate con una modifica di 16 righe a proxygen. In tutti i
+carichi che ho misurato riduce circa della metà il tempo CPU speso nell’I/O dei pacchetti. Dentro il
+relay sono solo circa 2×, contro i 5× del meccanismo nudo. Un core ora regge 105 coppie di stream
+invece di 89 (+18%), e vicino alla saturazione la latenza mediana scende del 22% e il 99° percentile
+del 34%.</p>
 
 <p>Il testbed è riproducibile su CloudLab:
 <a href="https://github.com/osmandagli/cloudlab-profile">testbed e patch</a> ·
