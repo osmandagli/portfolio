@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Osman Bugra Dagli — DevOps & Systems</title>
-<meta name="description" content="Osman Bugra Dagli — DevOps engineer (CKA) and MEng student at Politecnico di Milano working below the abstraction: Kubernetes, AF_XDP, eBPF/XDP, QUIC, Linux internals, Go.">
-<meta property="og:title" content="Osman Bugra Dagli — DevOps & Systems">
-<meta property="og:description" content="DevOps engineer. Kubernetes by day, kernel-bypass networking by night.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Osman Bugra Dagli</title>
+<meta name="description" content="Osman Bugra Dagli, DevOps engineer (CKA) in Milan, finishing an MEng at Politecnico di Milano with a thesis on AF_XDP kernel-bypass networking.">
+<meta property="og:title" content="Osman Bugra Dagli">
+<meta property="og:description" content="DevOps engineer in Milan who likes removing abstractions.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://osmandagli.com/">
 <meta property="og:locale" content="en_US">
@@ -30,570 +30,158 @@
     { "@type": "CollegeOrUniversity", "name": "Politecnico di Milano" }
   ],
   "hasCredential": { "@type": "EducationalOccupationalCredential", "name": "Certified Kubernetes Administrator (CKA)" },
-  "knowsAbout": ["DevOps", "Kubernetes", "Linux", "AF_XDP", "eBPF", "QUIC", "Go", "Networking"],
   "sameAs": ["https://github.com/osmandagli", "https://www.linkedin.com/in/osman-bugra-dagli-8273551a5/"]
 }
 </script>
-<meta name="theme-color" content="#0B0E12" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#F6F5F1" media="(prefers-color-scheme: light)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230B0E12'/%3E%3Ctext x='5' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23FFB547'%3E%3E_%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css">
-<script>
-  // Apply saved theme before paint to avoid a flash.
-  try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
-</script>
+<meta name="theme-color" content="#f7f2e7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f7f2e7'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='20' fill='%231d1b18'%3EO%3C/text%3E%3C/svg%3E">
+<style>
+  html { background: #f7f2e7; color: #1d1b18; }
+  body {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 3rem;
+    font: 18px/1.6 Georgia, "Times New Roman", serif;
+  }
+  header { text-align: center; padding-bottom: 1rem; border-bottom: 1.5px solid #1d1b18; }
+  h1 { margin: 0; font-size: 2rem; font-weight: normal; }
+  header p { margin: .25rem 0; font-style: italic; }
+  nav { margin-top: .75rem; }
+  h2 { margin: 2.5rem 0 .5rem; font-size: 1.2rem; }
+  a { color: #0b4f8a; }
+  table { width: 100%; border-collapse: collapse; font-size: .9rem; line-height: 1.45; }
+  th, td { border: 1px solid #1d1b18; padding: .4rem .5rem; text-align: left; vertical-align: top; }
+  td:first-child { white-space: nowrap; }
+  ul { padding-left: 1.2rem; }
+  li { margin-bottom: .4rem; }
+  .projects { list-style: none; padding: 0; }
+  .projects li { margin-bottom: 1rem; }
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1.5px solid #1d1b18; font-size: .85rem; text-align: center; }
+  @media (max-width: 480px) { body { font-size: 16px; } td:first-child { white-space: normal; } }
+</style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
 
-<!-- ============================================================
-     Anything with class="todo" is a placeholder: replace the text
-     with your real info, then remove the class.
-     ============================================================ -->
-
-<!-- /it/index.html is the Italian copy. Keep the two in sync when content changes. -->
-
-<header class="topbar">
-  <a class="prompt" translate="no" href="#top" aria-label="Back to top">
-    <span class="p-user">osman</span><span class="p-at">@</span><span class="p-host">dagli</span><span class="p-path">:~$</span><span class="cursor" aria-hidden="true"></span>
-  </a>
-  <div class="topbar-actions">
-    <nav class="lang-switch" aria-label="Language">
-      <a aria-current="page" title="English">en</a>
-      <a href="it/" hreflang="it" lang="it" title="Italiano">it</a>
-    </nav>
-    <button class="btn-ghost" id="open-shell" type="button" title="Open a shell (press /)">
-      <span class="kbd">/</span> shell
-    </button>
-    <button class="btn-ghost icon" id="theme-toggle" type="button" aria-label="Toggle light/dark theme">
-      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
-    </button>
-  </div>
+<header>
+  <h1>Osman Bugra Dagli</h1>
+  <p>I like removing abstractions.</p>
+  <nav>
+    <a href="https://github.com/osmandagli">GitHub</a> ·
+    <a href="https://www.linkedin.com/in/osman-bugra-dagli-8273551a5/">LinkedIn</a> ·
+    <a href="mailto:osman.dagli687@gmail.com">Email</a> ·
+    <a href="OsmanBugraDagli_CV.pdf">CV (PDF)</a> ·
+    <a href="it/" hreflang="it" lang="it">Italiano</a>
+  </nav>
 </header>
 
-<div class="layout" id="top">
+<main>
+<p>I’m Osman, a DevOps engineer living in Milan. For two years I kept infrastructure running at
+Turkish Aerospace (TUSAS), mostly Kubernetes and the CI/CD around it. I’m a Certified Kubernetes
+Administrator.</p>
 
-  <!-- Wireshark-style packet dissection = site navigation -->
-  <aside class="rail" aria-label="Sections">
-    <p class="rail-title">Packet details</p>
-    <ol class="dissect">
-      <li><a href="#top" data-sec="top"><span class="tw" aria-hidden="true">▸</span> Frame 1: 1 visitor on wire</a></li>
-      <li><a href="#whoami" data-sec="whoami"><span class="tw" aria-hidden="true">▸</span> <b>L1</b> Physical <i>whoami</i></a></li>
-      <li><a href="#toolbox" data-sec="toolbox"><span class="tw" aria-hidden="true">▸</span> <b>L2</b> Data link <i>lsmod</i></a></li>
-      <li><a href="#route" data-sec="route"><span class="tw" aria-hidden="true">▸</span> <b>L3</b> Network <i>traceroute</i></a></li>
-      <li><a href="#thesis" data-sec="thesis"><span class="tw" aria-hidden="true">▸</span> <b>L4</b> Transport <i>thesis</i></a></li>
-      <li><a href="#projects" data-sec="projects"><span class="tw" aria-hidden="true">▸</span> <b>L5</b> Session <i>projects</i></a></li>
-      <li><a href="#encodings" data-sec="encodings"><span class="tw" aria-hidden="true">▸</span> <b>L6</b> Presentation <i>iconv</i></a></li>
-      <li><a href="#now" data-sec="now"><span class="tw" aria-hidden="true">▸</span> <b>L7</b> Application <i>now</i></a></li>
-      <li><a href="#connect" data-sec="connect"><span class="tw" aria-hidden="true">▸</span> <b>SYN</b> Open a connection</a></li>
-    </ol>
-    <div class="rail-hex" aria-hidden="true" id="rail-hex"></div>
-    <p class="rail-hint">Press <span class="kbd">/</span> for a shell. Try <code>help</code>.</p>
-  </aside>
+<p>Running systems made me want to understand the layers under them, so I went there on purpose.
+I came to Politecnico di Milano for a master’s, wrote a container runtime from raw namespaces and a
+connection tracker in eBPF, and I’m now finishing a thesis on kernel-bypass networking.
+I graduate in December 2026.</p>
 
-  <main id="main" tabindex="-1">
+<h2>How I got here</h2>
+<table>
+  <thead>
+    <tr><th>Year</th><th>What I did</th><th>What I took from it</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>2018–2023</td>
+      <td>BEng in Computer Engineering at Ankara University, 3.81/4.0. I started working in industry before I finished.</td>
+      <td>Realized that I like operating systems.</td>
+    </tr>
+    <tr>
+      <td>2022</td>
+      <td>DevOps intern at ASELSAN. Ran legacy software that couldn’t be containerized as VMs on Kubernetes with KubeVirt, so VMs and containers shared one control plane.</td>
+      <td>Understood that not everything can fit inside a container.</td>
+    </tr>
+    <tr>
+      <td>2022–2024</td>
+      <td>DevOps engineer at TUSAS. Built and ran containerized infrastructure on Kubernetes, led the move of application servers like Tomcat off traditional VMs, tuned the GitLab CI/CD pipelines, and wrote Bash and Python to take repetitive work off the team.</td>
+      <td>You run a system better when you understand the layer below it.</td>
+    </tr>
+    <tr>
+      <td>2024–2026</td>
+      <td>MEng at Politecnico di Milano: Network Computing, Computing Infrastructures, Advanced OS.</td>
+      <td>The abstractions that I used every day were worth opening up.</td>
+    </tr>
+    <tr>
+      <td>Now</td>
+      <td>Thesis: taking the kernel out of a MoQ relay’s packet path with AF_XDP.</td>
+      <td>Measure first, then optimise.</td>
+    </tr>
+  </tbody>
+</table>
 
-    <!-- ===================== HERO ===================== -->
-    <section class="hero" data-section="top">
-      <p class="kicker"><span class="dot live" aria-hidden="true"></span> Frame 1 · captured just now · <span id="uptime">uptime 0s</span></p>
-      <h1>Osman Bugra Dagli</h1>
-      <p class="lede">DevOps engineer who likes the layers <em>underneath</em>.</p>
-      <p class="hero-copy">
-        I’m a DevOps engineer in Milan. I keep infrastructure running, and I like finding out how it works
-        underneath: Linux, networking, and the kernel.
-      </p>
-      <div class="hero-cta">
-        <a class="btn" href="#whoami">Dissect this packet ↓</a>
-        <button class="btn btn-outline" type="button" data-open-shell>Open a shell <span class="kbd">/</span></button>
-      </div>
+<h2>My thesis</h2>
+<p><i>Accelerating a Media-over-QUIC Relay with AF_XDP Kernel-Bypass Networking</i></p>
 
-      <figure class="capture" translate="no" aria-label="Simulated packet capture of you visiting this site">
-        <figcaption>
-          <span class="cap-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span>tcpdump -i eth0 -nn 'host osman'</span>
-          <span class="cap-count" id="cap-count">0 packets</span>
-        </figcaption>
-        <div class="cap-body" id="capture" role="log" aria-live="off"></div>
-      </figure>
-    </section>
+<p>Media over QUIC (MoQ) is a new IETF protocol for live media, and relays sit at its core.
+Every packet a relay forwards goes through the kernel’s network stack. I measured what that costs
+in Meta’s moxygen relay: on a 100&nbsp;Gbit/s NIC it is CPU-bound on a single core at about 1% of
+line rate, and kernel packet I/O takes 16–29% of that core’s busy time.</p>
 
-    <!-- ===================== L1 WHOAMI ===================== -->
-    <section id="whoami" data-section="whoami">
-      <p class="kicker"><span class="layer">L1</span> Physical · the actual hardware</p>
-      <h2>whoami</h2>
-      <div class="split">
-        <div class="prose">
-          <p>
-            I’m a DevOps engineer and a <abbr title="Certified Kubernetes Administrator">CKA</abbr>. At Turkish Aerospace (TUSAS)
-            I built and ran containerized infrastructure on Kubernetes, led the move of application servers like Tomcat off
-            traditional VMs, and tuned the GitLab CI/CD that shipped it all. Before that, at ASELSAN, I got legacy software
-            that <em>couldn’t</em> be containerized running on Kubernetes anyway, with KubeVirt.
-          </p>
-          <p>
-            I think the best ops people understand the layer below the one they operate, so I went there on purpose.
-            I wrote a container runtime from raw namespaces and cgroups, and a connection tracker in eBPF/XDP. I also
-            built an embedded RTOS kernel with ASPIS, an LLVM-based tool that hardens code against radiation-induced bit flips. Now I’m finishing a master’s thesis on kernel-bypass networking at Politecnico di Milano.
-          </p>
-          <p>
-            Off the terminal I play table tennis for AON Milano Sport in the Italian league.
-          </p>
-        </div>
+<p>So I built an AF_XDP fast path and plugged it into the QUIC stack at the point where the server
+picks its UDP sockets. The relay’s whole UDP receive and send path now runs over AF_XDP. Its
+forwarding logic is unchanged, and the server change is a few lines behind a flag.</p>
 
-        <dl class="spec" aria-label="Quick facts">
-          <div><dt>role</dt><dd>DevOps engineer</dd></div>
-          <div><dt>studying</dt><dd>MEng, Politecnico di Milano</dd></div>
-          <div><dt>lang</dt><dd>Go · Python · Bash</dd></div>
-          <div><dt>likes</dt><dd>XDP, AF_XDP, eBPF, QUIC</dd></div>
-          <div><dt>based</dt><dd>Milano, IT · open to relocate</dd></div>
-          <div><dt>status</dt><dd><span class="dot live" aria-hidden="true"></span> open to work</dd></div>
-          <div><dt>seeking</dt><dd>DevOps · platform · SRE</dd></div>
-          <div><dt>also</dt><dd>network software</dd></div>
-        </dl>
-      </div>
-    </section>
+<p>Before building it, I measured the headroom. On one core, with no per-packet application work,
+AF_XDP zero-copy receives about 1.55 million packets per second, against about 0.65 million for a
+tuned kernel path: roughly 2.4×. That number is for receiving packets alone, not for the relay end
+to end.</p>
 
-    <!-- ===================== L2 TOOLBOX ===================== -->
-    <section id="toolbox" data-section="toolbox">
-      <p class="kicker"><span class="layer">L2</span> Data link · what connects everything</p>
-      <h2>lsmod</h2>
-      <p class="section-sub">Modules loaded into this engineer. Click one to see where it was used, at work or in projects.</p>
+<p>The testbed is reproducible on CloudLab:
+<a href="https://github.com/osmandagli/cloudlab-profile">testbed and patches</a> ·
+<a href="https://github.com/osmandagli/moxygen">moxygen fork</a>.</p>
 
-      <div class="lsmod" translate="no" role="group" aria-label="Skills. Select one to filter the career, thesis and projects">
-        <div class="lsmod-row head" aria-hidden="true">
-          <span>Module</span><span>Area</span><span>Used by</span>
-        </div>
-        <!-- data-skill must match tokens in data-skills on .proj and .hop -->
-        <button class="lsmod-row" data-skill="kubernetes" type="button"><span>kubernetes <small class="badge">CKA</small></span><span>orchestration</span><span>tusas, aselsan</span></button>
-        <button class="lsmod-row" data-skill="helm" type="button"><span>helm</span><span>packaging</span><span>tusas</span></button>
-        <button class="lsmod-row" data-skill="cicd" type="button"><span>gitlab_ci</span><span>delivery</span><span>tusas</span></button>
-        <button class="lsmod-row" data-skill="kubevirt" type="button"><span>kubevirt</span><span>virtualization</span><span>aselsan</span></button>
-        <button class="lsmod-row" data-skill="go" type="button"><span>go</span><span>language</span><span>containerrt, cloud_storage</span></button>
-        <button class="lsmod-row" data-skill="python" type="button"><span>python</span><span>language</span><span>tusas, cd2alloy, thesis</span></button>
-        <button class="lsmod-row" data-skill="c" type="button"><span>c · c++</span><span>language</span><span>miosix_aspis, conntracker, thesis</span></button>
-        <button class="lsmod-row" data-skill="llvm" type="button"><span>llvm · clang</span><span>compilers</span><span>miosix_aspis</span></button>
-        <button class="lsmod-row" data-skill="embedded" type="button"><span>stm32 · miosix</span><span>embedded</span><span>miosix_aspis</span></button>
-        <button class="lsmod-row" data-skill="formal" type="button"><span>alloy</span><span>formal methods</span><span>cd2alloy</span></button>
-        <button class="lsmod-row" data-skill="linux" type="button"><span>linux</span><span>systems</span><span>almost everything</span></button>
-        <button class="lsmod-row" data-skill="containers" type="button"><span>namespaces · cgroups</span><span>kernel</span><span>containerrt, tusas</span></button>
-        <button class="lsmod-row" data-skill="xdp" type="button"><span>ebpf · xdp</span><span>kernel</span><span>conntracker, thesis</span></button>
-        <button class="lsmod-row" data-skill="afxdp" type="button"><span>af_xdp</span><span>kernel bypass</span><span>thesis</span></button>
-        <button class="lsmod-row" data-skill="quic" type="button"><span>quic · http3</span><span>networking</span><span>thesis, cloud_storage</span></button>
-        <button class="lsmod-row" data-skill="networking" type="button"><span>tcp_ip</span><span>networking</span><span>conntracker, thesis, cloud_storage</span></button>
-        <button class="lsmod-row" data-skill="perf" type="button"><span>perf</span><span>profiling</span><span>thesis</span></button>
-        <button class="lsmod-row" data-skill="bash" type="button"><span>bash</span><span>glue</span><span>everything</span></button>
-      </div>
-    </section>
+<h2>Things I built</h2>
+<ul class="projects">
+  <li><b>Radiation-hardened Miosix</b> (C++, LLVM, 2026).
+    ASPIS is an LLVM plugin from Politecnico di Milano’s HEAPLab that hardens code against bit flips
+    caused by radiation. I integrated it into the build of Miosix, an embedded RTOS, so the kernel
+    itself compiles hardened for an STM32F407.
+    <a href="https://github.com/osmandagli/miosix-kernel/tree/clang">source</a></li>
+  <li><b>containerrt</b> (Go, 2026).
+    A minimal container runtime written from scratch on raw Linux primitives, with no runc and no
+    libcontainer: namespaces, cgroups v2 and pivot_root. I wanted to know exactly what
+    <code>docker run</code> does before the process starts.
+    <a href="https://github.com/osmandagli/container_runtime">source</a></li>
+  <li><b>conntracker</b> (eBPF/XDP, 2025).
+    Connection tracking and TCP fingerprinting that run in the kernel at XDP, before the network
+    stack allocates an sk_buff. A daemon in C loads the config and serves stats and the ban list
+    over HTTP.
+    <a href="https://github.com/osmandagli/conntracker">source</a></li>
+  <li><b>cd2alloy</b> (Python).
+    Turns UML class diagrams into Alloy models, so a design can be model-checked instead of only
+    reviewed.
+    <a href="https://github.com/osmandagli/cd2alloy">source</a></li>
+  <li><b>cloud-storage</b> (Go).
+    A self-hosted file server over HTTP/3. TCP+TLS and QUIC share one port: browsers arrive over
+    TCP, see Alt-Svc and upgrade themselves.
+    <a href="https://github.com/osmandagli/cloud-storage">source</a></li>
+</ul>
 
-    <!-- ===================== L3 ROUTE ===================== -->
-    <section id="route" data-section="route">
-      <p class="kicker"><span class="layer">L3</span> Network · how I got here</p>
-      <h2>traceroute osman</h2>
-      <p class="section-sub mono">traceroute to osman (present), 30 hops max, 60 byte packets</p>
+<h2>Right now</h2>
+<ul>
+  <li>Writing up the thesis. I graduate in December 2026.</li>
+  <li>Improving cloud-storage: streaming uploads, quotas, tests.</li>
+  <li>Looking for DevOps, platform or SRE roles, or network software work close to my thesis. In Milan, or I can relocate.</li>
+  <li>Playing table tennis for AON Milano Sport in the Italian league.</li>
+</ul>
 
-      <ol class="hops">
-        <li class="hop" data-skills="linux python networking">
-          <details>
-            <summary>
-              <span class="hop-n">1</span>
-              <span class="hop-host"><b>BEng Computer Engineering</b> <span class="muted">@ Ankara University</span></span>
-              <span class="hop-rtt">2018 – 2023</span>
-            </summary>
-            <ul class="hop-body">
-              <li>Graduated with a <b>3.81 / 4.0</b> GPA</li>
-              <li>Started working in industry during the degree, first as an intern at ASELSAN, then at TUSAS</li>
-            </ul>
-          </details>
-        </li>
-        <li class="hop" data-skills="kubernetes kubevirt linux">
-          <details>
-            <summary>
-              <span class="hop-n">2</span>
-              <span class="hop-host"><b>DevOps Intern</b> <span class="muted">@ ASELSAN</span></span>
-              <span class="hop-rtt">Aug – Sep 2022</span>
-            </summary>
-            <ul class="hop-body">
-              <li>Used <b>KubeVirt</b> to run legacy software that couldn’t be containerized as VMs on Kubernetes, so VMs and containers shared one control plane</li>
-            </ul>
-          </details>
-        </li>
-        <li class="hop" data-skills="kubernetes helm cicd containers linux bash python">
-          <details open>
-            <summary>
-              <span class="hop-n">3</span>
-              <span class="hop-host"><b>DevOps Engineer</b> <span class="muted">@ Turkish Aerospace (TUSAS)</span></span>
-              <span class="hop-rtt">Nov 2022 – Sep 2024</span>
-            </summary>
-            <ul class="hop-body">
-              <li>Built and maintained containerized infrastructure on <b>Kubernetes</b></li>
-              <li><b>Led the migration</b> of application servers (e.g. Tomcat) from OS-based deployments to Kubernetes</li>
-              <li>Troubleshot and optimized <b>GitLab CI/CD</b> pipelines for integration and deployment</li>
-              <li>Wrote Bash and Python automation that took repetitive work off the team</li>
-            </ul>
-          </details>
-        </li>
-        <li class="hop" data-skills="afxdp xdp quic perf networking linux">
-          <details open>
-            <summary>
-              <span class="hop-n">4</span>
-              <span class="hop-host"><b>MEng</b> <span class="muted">@ Politecnico di Milano</span></span>
-              <span class="hop-rtt">Sep 2024 – Dec 2026</span>
-            </summary>
-            <ul class="hop-body">
-              <li>Coursework: Network Computing, Computing Infrastructures, Advanced OS, Advanced Algorithms, IoT</li>
-              <li>Thesis: kernel-bypass networking for a Media-over-QUIC relay (<a class="link" href="#thesis">read more</a>)</li>
-            </ul>
-          </details>
-        </li>
-        <li class="hop hop-next">
-          <div class="hop-static">
-            <span class="hop-n">5</span>
-            <span class="hop-host">* * * <span class="muted">request timed out. Maybe your team is the next hop?</span></span>
-            <a class="hop-rtt link" href="#connect">send SYN →</a>
-          </div>
-        </li>
-      </ol>
-    </section>
+<h2>Get in touch</h2>
+<p>Write to me at <a href="mailto:osman.dagli687@gmail.com">osman.dagli687@gmail.com</a>.
+I speak Turkish, English, and Italian (B1, improving).</p>
+</main>
 
-    <!-- ===================== L4 THESIS ===================== -->
-    <section id="thesis" data-section="thesis" class="thesis" data-skills="afxdp xdp quic perf networking linux python c">
-      <p class="kicker"><span class="layer">L4</span> Transport · my master’s thesis</p>
-      <h2>Thesis</h2>
-
-      <div class="thesis-head">
-        <h3 class="thesis-title">Accelerating a Media-over-QUIC Relay with AF_XDP Kernel-Bypass Networking</h3>
-        <p class="thesis-meta">Osman Bugra Dagli · Politecnico di Milano · Jan 2025 – present</p>
-      </div>
-
-      <div class="thesis-abstract">
-        <p>
-          Media over QUIC (MoQ) is an emerging IETF protocol for live media delivery, and relays sit at its core.
-          Every packet they forward passes through the kernel’s network stack. This thesis measures how much that
-          costs in Meta’s <strong>moxygen</strong> relay and takes the kernel out of that path.
-        </p>
-        <p>
-          A <code>perf</code>-based CPU-time breakdown shows that the relay is CPU-bound on a single core, at about 1% of
-          the NIC’s 100&nbsp;Gbit/s line rate, and that kernel packet I/O takes 16–29% of that core’s busy time.
-          I built an <strong>AF_XDP</strong> fast path and connected it to the QUIC stack through a
-          socket-injection seam: the point where the server chooses which UDP sockets QUIC uses. The relay’s entire
-          UDP RX/TX path now runs over AF_XDP <strong>without changing the relay’s forwarding logic</strong>; the only
-          server change is a few lines, behind a flag, that install the AF_XDP socket factory.
-        </p>
-        <p>
-          The headroom was measured first, with a receive-path microbenchmark on the same hardware and no per-packet
-          application work: on one core, AF_XDP zero-copy receives about <strong>2.4× more packets per second</strong>
-          than a tuned kernel path.
-        </p>
-      </div>
-
-          <div class="bench" role="img" aria-label="Receive-path microbenchmark on one core, 1500-byte UDP packets, no per-packet work: AF_XDP zero-copy about 1.55 million packets per second versus tuned kernel recvmmsg plus GRO about 0.65 million">
-            <p class="bench-title">receive-path microbenchmark, one core <span class="muted">(million packets/s · 1500-byte UDP · no per-packet work · Intel E810)</span></p>
-            <div class="bench-row">
-              <span class="bench-label">kernel · recvmmsg + GRO (tuned)</span>
-              <span class="bench-bar"><i style="--w: 41.9%"></i></span>
-              <span class="bench-val">~0.65</span>
-            </div>
-            <div class="bench-row win">
-              <span class="bench-label">AF_XDP · zero-copy</span>
-              <span class="bench-bar"><i style="--w: 100%"></i></span>
-              <span class="bench-val">~1.55</span>
-            </div>
-            <p class="bench-foot"><b>~2.4×</b> per core</p>
-          </div>
-
-          <div class="paths">
-            <div>
-              <p class="path-title muted">before: every packet through the kernel</p>
-              <ol class="flow" translate="no">
-                <li><span>NIC</span></li>
-                <li><span>driver · sk_buff</span></li>
-                <li><span>UDP stack</span></li>
-                <li><span>recvmmsg</span></li>
-                <li><span>QUIC</span></li>
-                <li><span>relay</span></li>
-              </ol>
-            </div>
-            <div>
-              <p class="path-title">after: kernel bypass</p>
-              <ol class="flow hot" translate="no">
-                <li><span>NIC</span></li>
-                <li><span>XDP redirect</span></li>
-                <li><span>UMEM (zero-copy)</span></li>
-                <li><span>AF_XDP socket</span></li>
-                <li><span>injection seam</span></li>
-                <li><span>QUIC</span></li>
-                <li><span>relay</span></li>
-              </ol>
-            </div>
-          </div>
-
-
-      <h4 class="thesis-sub">Contributions</h4>
-      <ul class="bullets thesis-list">
-        <li>A <code>perf</code>-based pipeline that breaks down per-core CPU time along the relay’s data path</li>
-        <li>A receive-path microbenchmark on the testbed hardware: AF_XDP zero-copy reaches <b>~1.55&nbsp;Mpps on one core</b>, against ~0.65&nbsp;Mpps for a <em>tuned</em> kernel path (recvmmsg + GRO)</li>
-        <li>An AF_XDP RX/TX path for the relay, in a new <code>xdp/</code> module of moxygen</li>
-        <li>A socket-injection seam, built on proxygen’s socket factory, that moves the relay onto AF_XDP while its forwarding logic stays unchanged</li>
-        <li>A reproducible <b>CloudLab testbed</b>: one profile provisions the machines, applies the patch series to moxygen and proxygen, syncs clocks with PTP for one-way latency, and runs the fan-out, throughput and flame-graph experiments</li>
-      </ul>
-
-      <div class="thesis-links">
-        <a class="btn btn-outline" href="https://github.com/osmandagli/cloudlab-profile" target="_blank" rel="noopener">Testbed and patches ↗</a>
-        <a class="btn btn-outline" href="https://github.com/osmandagli/moxygen" target="_blank" rel="noopener">moxygen fork ↗</a>
-      </div>
-    </section>
-
-    <!-- ===================== L5 PROJECTS ===================== -->
-    <section id="projects" data-section="projects">
-      <p class="kicker"><span class="layer">L5</span> Session · where my own time goes</p>
-      <h2>Projects</h2>
-      <p class="section-sub filter-status" id="filter-status" aria-live="polite">Things I built to see how they work. Filter with the <a href="#toolbox">lsmod</a> table above.</p>
-
-      <div class="projects">
-
-        <!-- ---------- ASPIS x MIOSIX ---------- -->
-        <article class="proj featured" data-skills="llvm embedded c linux" id="p-aspis">
-          <div class="hexline" data-hex="miosix+aspis"></div>
-          <header>
-            <h3>Radiation-hardening Miosix</h3>
-            <span class="tag">LLVM · STM32 · 2026</span>
-          </header>
-          <p>
-            In orbit, a charged particle can flip a bit in a register or in RAM. That’s a <strong>single-event upset</strong>,
-            and the code keeps running on a wrong value. <strong>ASPIS</strong> is an LLVM plugin from Politecnico di Milano’s HEAPLab
-            that hardens code against this at the level of LLVM’s intermediate representation (IR). I integrated it into the build of <strong>Miosix</strong>, an embedded
-            RTOS, so the kernel itself compiles hardened for an STM32F407.
-          </p>
-
-          <div class="seu" id="seu">
-            <p class="seu-title">Try it: click any bit of <code>x</code> to hit it with a cosmic ray. EDDI (error detection by duplicated instructions) keeps a shadow copy of every value and compares the two before the value is used.</p>
-            <div class="seu-reg">
-              <span class="seu-name">x</span>
-              <span class="bits" id="seu-a" role="group" aria-label="Register x, click a bit to flip it"></span>
-              <span class="seu-hex" id="seu-a-hex">0x2A</span>
-            </div>
-            <div class="seu-reg">
-              <span class="seu-name">x′ <span class="muted">shadow</span></span>
-              <span class="bits" id="seu-b" aria-hidden="true"></span>
-              <span class="seu-hex">0x2A</span>
-            </div>
-            <p class="seu-status" id="seu-status" aria-live="polite"><code>icmp eq x, x′</code> is true, so execution continues.</p>
-            <button type="button" class="btn-ghost" id="seu-reset" hidden>Reset</button>
-          </div>
-
-          <ol class="flow" translate="no">
-            <li><span>C / C++</span></li>
-            <li><span>clang</span><small>emits LLVM IR</small></li>
-            <li><span>llvm-link</span></li>
-            <li><span>ASPIS passes</span><small>EDDI + CFCSS</small></li>
-            <li><span>codegen</span></li>
-            <li><span>.elf → .bin</span><small>objcopy</small></li>
-            <li><span>STM32F407</span></li>
-          </ol>
-          <ul class="bullets">
-            <li>A CMake module that sends any target through the clang → opt → link pipeline and skips assembly files automatically</li>
-            <li>Every pass can be picked from the build script: data duplication (<code>eddi</code>, <code>reddi</code>, <code>seddi</code>, <code>fdsc</code>) and control-flow checking (<code>cfcss</code>, <code>rasm</code>, <code>inter-rasm</code>, <code>racfed</code>)</li>
-            <li>Compiled the <b>whole kernel</b> through ASPIS, then moved to selective hardening with annotations on the scheduler</li>
-            <li>A clang toolchain file that can point at any LLVM install, plus an objcopy step that produces a flashable <code>.bin</code></li>
-          </ul>
-          <footer>
-            <span class="stack">c++ · llvm · cmake · miosix · stm32</span>
-            <a class="link" href="https://github.com/osmandagli/miosix-kernel/tree/clang" target="_blank" rel="noopener">source ↗</a>
-          </footer>
-        </article>
-
-        <!-- ---------- CONTAINERRT ---------- -->
-        <article class="proj featured" data-skills="go containers linux" id="p-containerrt">
-          <div class="hexline" data-hex="containerrt"></div>
-          <header>
-            <h3>containerrt</h3>
-            <span class="tag">Go · Mar 2026</span>
-          </header>
-          <p>
-            A minimal container runtime written from scratch on raw Linux primitives, with no runc and no libcontainer.
-            I wanted to know exactly what <code>docker run</code> does before the process starts.
-          </p>
-          <ol class="flow" translate="no">
-            <li><span>clone()</span><small>NEWUTS · NEWPID · NEWNS</small></li>
-            <li><span>pivot_root</span><small>host root fully unmounted</small></li>
-            <li><span>tmpfs /dev</span><small>essential device nodes</small></li>
-            <li><span>cgroup v2</span><small>limits applied by parent</small></li>
-            <li><span>pipe barrier</span><small>child waits for setup</small></li>
-            <li><span>exec</span></li>
-          </ol>
-          <ul class="bullets">
-            <li>Isolation with <b>UTS, PID and mount namespaces</b></li>
-            <li><code>pivot_root</code> instead of <code>chroot</code>: the host root is unmounted, not just hidden</li>
-            <li>An ephemeral <code>/dev</code> tmpfs with only the essential device nodes</li>
-            <li>A <b>pipe-based sync barrier</b> between parent and child ensures the workload starts inside its cgroup v2 limits and can’t race the setup</li>
-            <li>A real init: reaps zombies, forwards <code>SIGINT</code>/<code>SIGTERM</code>, and exits with the workload’s code (128 + signal)</li>
-            <li>Tested with escape attempts, <code>pids.current</code> monitoring and OOM kills under <code>memory.max</code></li>
-          </ul>
-          <footer>
-            <span class="stack">go · namespaces · cgroups v2 · pivot_root</span>
-            <a class="link" href="https://github.com/osmandagli/container_runtime" target="_blank" rel="noopener">source ↗</a>
-          </footer>
-        </article>
-
-        <!-- ---------- CONNTRACKER ---------- -->
-        <article class="proj" data-skills="xdp networking linux" id="p-conntracker">
-          <div class="hexline" data-hex="conntracker"></div>
-          <header>
-            <h3>conntracker</h3>
-            <span class="tag">eBPF/XDP · May 2025</span>
-          </header>
-          <p>
-            Connection tracking and TCP fingerprinting that run <strong>in the kernel at XDP</strong>, before the network
-            stack ever allocates an <code>sk_buff</code>.
-          </p>
-          <ul class="bullets">
-            <li>TCP and UDP <b>state machines</b> in eBPF, tracking per-connection metrics</li>
-            <li>Extracts TCP option sequences (MSS, SACK, timestamps, window scale) for OS and stack fingerprinting</li>
-            <li>A user-space daemon in C loads a YAML config, attaches the program, and serves stats and the ban list over HTTP</li>
-            <li><b>Count-Min sketch</b> and <b>Bloom filters</b> for fast threshold-triggered filtering in bounded memory</li>
-          </ul>
-          <footer>
-            <span class="stack">ebpf · xdp · probabilistic ds</span>
-            <a class="link" href="https://github.com/osmandagli/conntracker" target="_blank" rel="noopener">source ↗</a>
-          </footer>
-        </article>
-
-        <!-- ---------- CD2ALLOY ---------- -->
-        <article class="proj" data-skills="python formal" id="p-cd2alloy">
-          <div class="hexline" data-hex="cd2alloy"></div>
-          <header>
-            <h3>cd2alloy</h3>
-            <span class="tag">Python · formal methods</span>
-          </header>
-          <p>
-            Turns UML class diagrams into <strong>Alloy</strong> models, so a design can be model-checked instead of only
-            reviewed. Draw the diagram in PlantUML, export XMI, and open the generated <code>.als</code> in the Alloy Analyzer.
-          </p>
-          <ul class="bullets">
-            <li>XMI reader → class model (classes, association classes, enums) → Alloy translator</li>
-            <li>Chooses between Alloy base libraries depending on whether the diagram uses enums and attribute values</li>
-            <li>Checked against real Software Engineering 2 exam solutions</li>
-          </ul>
-          <footer>
-            <span class="stack">python · alloy · plantuml · xmi</span>
-            <a class="link" href="https://github.com/osmandagli/cd2alloy" target="_blank" rel="noopener">source ↗</a>
-          </footer>
-        </article>
-
-        <!-- ---------- CLOUD-STORAGE ---------- -->
-        <article class="proj wide" data-skills="go quic networking linux" id="p-cloud-storage">
-          <div class="hexline" data-hex="cloud-storage"></div>
-          <header>
-            <h3>cloud-storage</h3>
-            <span class="tag">Go · HTTP/3</span>
-          </header>
-          <p>
-            A self-hosted file server over <strong>HTTP/3 (QUIC)</strong>. TCP+TLS and QUIC/UDP share one port.
-            Browsers arrive over TCP, see <code>Alt-Svc</code> and upgrade themselves.
-          </p>
-          <ul class="bullets">
-            <li>Filenames hardened against traversal and control/NUL bytes</li>
-            <li>Collision-safe writes that never overwrite a file</li>
-            <li>API-key auth middleware; the server refuses to start without a key</li>
-          </ul>
-          <footer>
-            <span class="stack">go · quic-go · chi</span>
-            <a class="link" href="https://github.com/osmandagli/cloud-storage" target="_blank" rel="noopener">source ↗</a>
-          </footer>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- ===================== L6 PRESENTATION ===================== -->
-    <section id="encodings" data-section="encodings">
-      <p class="kicker"><span class="layer">L6</span> Presentation · same data, different encodings</p>
-      <h2>iconv</h2>
-      <p class="section-sub">The presentation layer translates between formats. Here’s me in a few of them.</p>
-
-      <div class="enc">
-        <div class="enc-block">
-          <p class="enc-cmd" translate="no">$ iconv -f osman -t <span class="muted">&lt;locale&gt;</span></p>
-          <div class="enc-rows" role="table" aria-label="Spoken languages">
-            <div class="enc-row" role="row"><span role="cell">tr_TR.UTF-8</span><span role="cell" lang="tr">Türkçe</span><span role="cell" class="ok">native</span></div>
-            <div class="enc-row" role="row"><span role="cell">en_US.UTF-8</span><span role="cell">English</span><span role="cell" class="ok">professional</span></div>
-            <div class="enc-row" role="row"><span role="cell">it_IT.UTF-8</span><span role="cell" lang="it">Italiano</span><span role="cell" class="warn">B1, improving daily</span></div>
-          </div>
-        </div>
-
-        <div class="enc-block">
-          <p class="enc-cmd" translate="no">$ openssl x509 -in osman.crt -noout -text</p>
-          <pre class="x509" translate="no"><span class="k">Subject:</span> CN = Osman Bugra Dagli
-<span class="k">Issuer:</span>  O = The Linux Foundation, OU = CNCF
-<span class="k">X509v3 Extended Key Usage:</span>
-    <b>Certified Kubernetes Administrator (CKA)</b>
-<span class="k">Verify return code:</span> <span class="ok">0 (ok)</span></pre>
-        </div>
-
-        <div class="enc-block enc-wide">
-          <p class="enc-cmd" translate="no">$ iconv -f osman -t application/pdf &gt; cv.pdf</p>
-          <div class="enc-cv">
-            <p>The same story on one page, for people who prefer paper.</p>
-            <a class="btn" href="OsmanBugraDagli_CV.pdf" download>Download CV (PDF)</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== L7 NOW ===================== -->
-    <section id="now" data-section="now">
-      <p class="kicker"><span class="layer">L7</span> Application · what’s running right now</p>
-      <h2>ps aux | grep now</h2>
-      <div class="ps" role="table" aria-label="Current activities">
-        <div class="ps-row head" role="row"><span role="columnheader">PID</span><span role="columnheader">STAT</span><span role="columnheader">COMMAND</span></div>
-        <div class="ps-row" role="row"><span role="cell">1550</span><span role="cell" class="ok">R</span><span role="cell">writing up the <b>AF_XDP thesis</b>, graduating Dec 2026</span></div>
-        <div class="ps-row" role="row"><span role="cell">4433</span><span role="cell" class="ok">R</span><span role="cell">hardening <b>cloud-storage</b>: streaming uploads, quotas, tests</span></div>
-        <div class="ps-row" role="row"><span role="cell">8080</span><span role="cell" class="ok">R</span><span role="cell">looking for <b>DevOps, platform or SRE</b> roles, and network software roles close to my thesis. Milano or relocation.</span></div>
-        <div class="ps-row" role="row"><span role="cell">1100</span><span role="cell" class="warn">S</span><span role="cell">practicing with <b>AON Milano Sport</b> for the next table tennis league match</span></div>
-      </div>
-    </section>
-
-    <!-- ===================== CONNECT ===================== -->
-    <section id="connect" data-section="connect">
-      <p class="kicker"><span class="layer">SYN</span> Open a connection</p>
-      <h2>Three-way handshake</h2>
-      <ol class="handshake">
-        <li><span class="hs-dir">→</span><span class="hs-flag">SYN</span><span>You send a message. Roles, collaboration, or just a good packet capture.</span></li>
-        <li><span class="hs-dir">←</span><span class="hs-flag">SYN-ACK</span><span>I reply, usually within a day.</span></li>
-        <li><span class="hs-dir">→</span><span class="hs-flag">ACK</span><span>Connection <span class="ok">ESTABLISHED</span>.</span></li>
-      </ol>
-      <div class="connect-links">
-        <a class="btn" href="mailto:osman.dagli687@gmail.com">osman.dagli687@gmail.com</a>
-        <a class="btn btn-outline" href="https://github.com/osmandagli" target="_blank" rel="noopener">GitHub ↗</a>
-        <a class="btn btn-outline" href="https://www.linkedin.com/in/osman-bugra-dagli-8273551a5/" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a class="btn btn-outline" href="OsmanBugraDagli_CV.pdf" download>CV.pdf ↓</a>
-      </div>
-    </section>
-
-  </main>
-</div>
-
-<footer class="site-foot">
-  <span>© <span id="year">2026</span> Osman Bugra Dagli (<span lang="tr">Osman Buğra Dağlı</span>) · Milano</span>
-  <span class="muted">Hand-written HTML/CSS/JS · no framework · no trackers · 0 cookies</span>
+<footer>
+  © 2026 Osman Buğra Dağlı · One HTML file, no JavaScript, no trackers.
 </footer>
 
-<!-- ===================== SHELL ===================== -->
-<dialog class="shell" translate="no" id="shell" aria-label="Interactive shell">
-  <div class="shell-bar">
-    <span class="cap-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-    <span>visitor@osman: ~</span>
-    <button type="button" class="shell-close" id="shell-close" aria-label="Close shell">esc</button>
-  </div>
-  <div class="shell-out" id="shell-out" aria-live="polite"></div>
-  <form class="shell-in" id="shell-form" autocomplete="off">
-    <label for="shell-input" class="shell-ps1">visitor@osman:~$</label>
-    <input id="shell-input" name="cmd" type="text" autocomplete="off" enterkeyhint="go" spellcheck="false" autocapitalize="off" autocorrect="off">
-  </form>
-</dialog>
-
-<script src="main.js"></script>
 </body>
 </html>
