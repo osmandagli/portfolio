@@ -150,11 +150,13 @@ by 34%.</p>
     caused by radiation. I integrated it into the build of Miosix, an embedded RTOS, so the kernel
     itself compiles hardened for an STM32F407.
     <a href="https://github.com/osmandagli/miosix-kernel/tree/clang">source</a></li>
-  <li><b>containerrt</b> (Go, 2026).
-    A minimal container runtime written from scratch on raw Linux primitives, with no runc and no
-    libcontainer: namespaces, cgroups v2 and pivot_root. I wanted to know exactly what
-    <code>docker run</code> does before the process starts.
-    <a href="https://github.com/osmandagli/container_runtime">source</a></li>
+  <li><b>cruntime</b> (Go, 2026).
+    A pure-Go, daemonless OCI container runtime in the Podman model, built from scratch on raw Linux
+    syscalls with no runc and no CGo. Implements the OCI lifecycle (<code>create</code>,
+    <code>start</code>, <code>state</code>, <code>kill</code>, <code>delete</code>) using
+    <code>/proc/self/exe</code> re-exec, namespaces, <code>pivot_root</code>, cgroups v2,
+    <code>O_PATH</code> FIFO handoff, and cross-process <code>flock</code> state tracking.
+    <a href="https://gitlab.com/osmandagli/container-runtime">source</a></li>
   <li><b>conntracker</b> (eBPF/XDP, 2025).
     Connection tracking and TCP fingerprinting that run in the kernel at XDP, before the network
     stack allocates an sk_buff. A daemon in C loads the config and serves stats and the ban list

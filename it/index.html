@@ -152,11 +152,13 @@ del 34%.</p>
     causati dalle radiazioni. L’ho integrato nella build di Miosix, un RTOS embedded, così il kernel
     stesso viene compilato protetto per un STM32F407.
     <a href="https://github.com/osmandagli/miosix-kernel/tree/clang">sorgente</a></li>
-  <li><b>containerrt</b> (Go, 2026).
-    Un container runtime minimale scritto da zero su primitive Linux nude, senza runc né
-    libcontainer: namespace, cgroup v2 e pivot_root. Volevo sapere esattamente cosa fa
-    <code>docker run</code> prima che parta il processo.
-    <a href="https://github.com/osmandagli/container_runtime">sorgente</a></li>
+  <li><b>cruntime</b> (Go, 2026).
+    Un container runtime OCI daemonless in puro Go sul modello di Podman, scritto da zero su syscall
+    Linux nude senza runc né CGo. Implementa il ciclo di vita OCI (<code>create</code>,
+    <code>start</code>, <code>state</code>, <code>kill</code>, <code>delete</code>) con re-exec su
+    <code>/proc/self/exe</code>, namespace, <code>pivot_root</code>, cgroup v2, sincronizzazione
+    tramite FIFO <code>O_PATH</code> e gestione dello stato con <code>flock</code>.
+    <a href="https://gitlab.com/osmandagli/container-runtime">sorgente</a></li>
   <li><b>conntracker</b> (eBPF/XDP, 2025).
     Connection tracking e fingerprinting TCP che girano nel kernel a livello XDP, prima che lo stack
     di rete allochi un sk_buff. Un demone in C carica la configurazione e serve statistiche e ban
